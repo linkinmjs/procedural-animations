@@ -1,26 +1,27 @@
 extends Node2D
 
-var anchor: Vector2 = Vector2(200.0, 200.0)
-var point: Vector2 = Vector2(200.0, 400.0)
-var velocity: int = 200
 @onready var body: Line2D = $Body
-@export var radius: int = 10
+
+@export var speed: float = 200.0
+@export var radius: float = 10.0
+@export var start_y: float = 200.0
+@export var spacing: float = 2.0
 
 func _ready() -> void:
-	for i in range(0, body.points.size()):
-		body.points[i] = Vector2(i*2, 200.0)
+	var pts := body.points
+	for i in pts.size():
+		pts[i] = Vector2(i * spacing, start_y)
+	body.points = pts
 
-func _process(delta: float) -> void:
-	var pts: PackedVector2Array = body.points
-	
-	var move: Vector2 = Vector2(
-		Input.get_action_strength("right") - Input.get_action_strength("left"),
-		Input.get_action_strength("down") - Input.get_action_strength("up")
-	)
-	
+func _physics_process(delta: float) -> void:
+	var pts := body.points
+
+	var move := Input.get_vector("left", "right", "up", "down")
 	if move != Vector2.ZERO:
-		pts[0] += move*velocity*delta
-	
+		pts[0] += move * speed * delta
+
 	for i in range(1, pts.size()):
-		pts[i] = pts[i-1] + (pts[i] - pts[i-1]).limit_length(radius)
-		body.points = pts
+		var diff := pts[i] - pts[i - 1]
+		pts[i] = pts[i - 1] + diff.limit_length(radius)
+
+	body.points = pts
