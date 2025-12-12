@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c82s5fa7hfauw" path="res://assets/node_2d.gd" id="1_nyviw"]
 
 [sub_resource type="Curve" id="Curve_nyviw"]
-_data = [Vector2(0, 0.46308732), 0.0, 0.0, 0, 0, Vector2(0.22391303, 0.76733786), 1.1226362, 1.1226362, 0, 0, Vector2(0.74999994, 0.65100676), 0.0, 0.0, 0, 0, Vector2(1, 0.50783), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0.46308732), 0.0, 0.0, 0, 0, Vector2(0.063043475, 0.76733786), 1.1226362, 1.1226362, 0, 0, Vector2(0.74999994, 0.65100676), 0.0, 0.0, 0, 0, Vector2(1, 0.50783), 0.0, 0.0, 0, 0]
 point_count = 4
 
 [node name="Node2D" type="Node2D"]
