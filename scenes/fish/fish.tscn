@@ -1,13 +1,13 @@
 [gd_scene load_steps=3 format=3 uid="uid://ccgo1vero41dj"]
 
-[ext_resource type="Script" uid="uid://c82s5fa7hfauw" path="res://assets/node_2d.gd" id="1_nyviw"]
+[ext_resource type="Script" uid="uid://c82s5fa7hfauw" path="res://scenes/fish/fish.gd" id="1_ym140"]
 
 [sub_resource type="Curve" id="Curve_nyviw"]
 _data = [Vector2(0, 0.46308732), 0.0, 0.0, 0, 0, Vector2(0.063043475, 0.76733786), 1.1226362, 1.1226362, 0, 0, Vector2(0.74999994, 0.65100676), 0.0, 0.0, 0, 0, Vector2(1, 0.50783), 0.0, 0.0, 0, 0]
 point_count = 4
 
-[node name="Node2D" type="Node2D"]
-script = ExtResource("1_nyviw")
+[node name="Fish" type="Node2D"]
+script = ExtResource("1_ym140")
 
 [node name="Body" type="Line2D" parent="."]
 points = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
